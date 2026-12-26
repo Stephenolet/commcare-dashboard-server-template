@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicator dashboard</title>
+<style>
+  :root { --ink:#1f2933; --muted:#687684; --line:#e3e9e8; --bg:#f4f7f6; --accent:#176b67; --soft:#58a29a; --warn:#b54708; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:19px; margin:0 auto 0 0; }
+  h2 { font-size:15px; margin:0 0 10px; display:flex; gap:10px; align-items:center; }
+  h2 select { font-size:13px; font-weight:400; }
+  select, button { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  button { cursor:pointer; }
+  main { max-width:1100px; margin:18px auto; padding:0 16px; }
+  .status { font-size:12px; color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:14px; }
+  .card, .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .card span { display:block; font-size:12px; color:var(--muted); }
+  .card b { font-size:24px; }
+  .panel { margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 6px; border-top:1px solid var(--line); vertical-align:middle; }
+  th { color:var(--muted); font-weight:600; border-top:0; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .bar { height:8px; background:#edf2f1; border-radius:4px; overflow:hidden; min-width:90px; }
+  .bar i { display:block; height:100%; background:var(--soft); }
+  .flag { color:var(--warn); }
+  svg text { font-size:11px; fill:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Indicator dashboard</h1>
+  <label>Site <select id="site"><option value="">All sites</option></select></label>
+  <button id="refresh" type="button">Refresh data</button>
+  <span class="status" id="status">Loading</span>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><span>Submissions received</span><b id="k-subs">-</b></div>
+    <div class="card"><span>Submissions counted</span><b id="k-used">-</b></div>
+    <div class="card"><span>Project weeks reported</span><b id="k-weeks">-</b></div>
+    <div class="card"><span>Data quality flags</span><b id="k-dqa">-</b></div>
+  </div>
+  <div class="panel">
+    <h2>Progress against targets</h2>
+    <table><thead><tr><th>Indicator</th><th>Sector</th><th class="n">Women</th><th class="n">Girls</th><th class="n">Men</th><th class="n">Boys</th><th class="n">Achieved</th><th class="n">Target</th><th>Progress</th></tr></thead>
+    <tbody id="progress"></tbody></table>
+  </div>
+  <div class="panel">
+    <h2>Weekly achievement <select id="ind" aria-label="Indicator for the weekly chart"></select></h2>
+    <svg id="weekly" viewBox="0 0 1000 220" width="100%" role="img" aria-label="Weekly totals"></svg>
+  </div>
+  <div class="panel">
+    <h2>Data quality flags</h2>
+    <table><thead><tr><th>Site</th><th>Submission</th><th>Flag</th></tr></thead><tbody id="dqa"></tbody></table>
+  </div>
+</main>
+<script>
+let DATA = null;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString();
+
+function cell(row, text, cls) { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; row.appendChild(td); return td; }
+
+function render() {
+  const site = $("site").value;
+  $("k-subs").textContent = DATA.submissions;
+  $("k-used").textContent = DATA.submissions_used;
+  $("k-weeks").textContent = DATA.weeks.length;
+  const flags = DATA.dqa.filter(f => !site || f.site === site);
+  $("k-dqa").textContent = flags.length;
+
+  const byInd = {};
+  DATA.progress.filter(p => !site || p.site === site).forEach(p => {
+    const a = byInd[p.indicator] ||= { label: p.label, sector: p.sector, w: 0, g: 0, m: 0, b: 0, achieved: 0, target: 0 };
+    ["w", "g", "m", "b", "achieved", "target"].forEach(k => a[k] += p[k] || 0);
+  });
+  const body = $("progress"); body.replaceChildren();
+  Object.values(byInd).forEach(a => {
+    const tr = document.createElement("tr");
+    cell(tr, a.label); cell(tr, a.sector);
+    ["w", "g", "m", "b"].forEach(k => cell(tr, a[k] ? fmt(a[k]) : "", "n"));
+    cell(tr, fmt(a.achieved), "n"); cell(tr, fmt(a.target), "n");
+    const pct = a.target ? Math.round(100 * a.achieved / a.target) : 0;
+    const td = cell(tr, ""); const bar = document.createElement("div"); bar.className = "bar";
+    const fill = document.createElement("i"); fill.style.width = Math.min(pct, 100) + "%"; bar.appendChild(fill);
+    td.appendChild(bar); const lab = document.createElement("span"); lab.className = "status"; lab.textContent = pct + "%"; td.appendChild(lab);
+    body.appendChild(tr);
+  });
+
+  const ind = $("ind").value, weekly = {};
+  DATA.weeks.forEach(w => weekly[w] = 0);
+  DATA.weekly.filter(w => w.indicator === ind && (!site || w.site === site)).forEach(w => weekly[w.week] += w.value);
+  drawWeekly(weekly);
+
+  const dq = $("dqa"); dq.replaceChildren();
+  if (!flags.length) { const tr = document.createElement("tr"); cell(tr, "No flags"); dq.appendChild(tr); }
+  flags.forEach(f => { const tr = document.createElement("tr"); cell(tr, f.site); cell(tr, f.form_id); cell(tr, f.flag, "flag"); dq.appendChild(tr); });
+}
+
+function drawWeekly(series) {
+  const svg = $("weekly"); svg.replaceChildren();
+  const ns = "http://www.w3.org/2000/svg";
+  const weeks = Object.keys(series).map(Number).sort((a, b) => a - b);
+  const add = (tag, attrs, text) => { const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); if (text) el.textContent = text; svg.appendChild(el); return el; };
+  if (!weeks.length) { add("text", { x: 20, y: 30 }, "No weekly data"); return; }
+  const max = Math.max(...weeks.map(w => series[w])) || 1;
+  const x = i => 60 + i * (900 / Math.max(weeks.length - 1, 1)), y = v => 190 - v / max * 160;
+  add("line", { x1: 60, x2: 960, y1: 190, y2: 190, stroke: "#e3e9e8" });
+  add("polyline", { points: weeks.map((w, i) => `${x(i)},${y(series[w])}`).join(" "), fill: "none", stroke: "#176b67", "stroke-width": 2.5 });
+  weeks.forEach((w, i) => {
+    add("circle", { cx: x(i), cy: y(series[w]), r: 3.5, fill: "#176b67" });
+    add("text", { x: x(i), y: 208, "text-anchor": "middle" }, "W" + w);
+    add("text", { x: x(i), y: y(series[w]) - 8, "text-anchor": "middle" }, fmt(series[w]));
+  });
+}
+
+async function load(refresh) {
+  $("status").textContent = "Loading";
+  try {
+    const r = await fetch("/api/dashboard-data" + (refresh ? "?refresh=1" : ""));
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    DATA = d;
+    const sel = $("site"), current = sel.value;
+    sel.replaceChildren(new Option("All sites", ""));
+    [...new Map(d.progress.map(p => [p.site, p.site_label])).entries()].forEach(([v, l]) => sel.appendChild(new Option(l, v)));
+    sel.value = current;
+    const isel = $("ind"), icur = isel.value;
+    isel.replaceChildren();
+    [...new Map(d.progress.map(p => [p.indicator, p.label])).entries()].forEach(([v, l]) => isel.appendChild(new Option(l, v)));
+    if (icur) isel.value = icur;
+    $("status").textContent = (d.cached ? "Cached data" : "Fresh data") + (d.warning ? " (" + d.warning + ")" : "");
+    render();
+  } catch (e) { $("status").textContent = "Could not load data: " + e.message; }
+}
+$("site").addEventListener("change", render);
+$("ind").addEventListener("change", render);
+$("refresh").addEventListener("click", () => load(true));
+load(false);
+</script>
+</body>
+</html>
