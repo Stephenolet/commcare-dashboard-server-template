@@ -1,0 +1,8 @@
+[
+  {"code": "IND-01", "label": "People reached with protection information", "sector": "Protection", "path": "indicators/ind_01", "type": "wgmb"},
+  {"code": "IND-02", "label": "Children receiving case management", "sector": "Child protection", "path": "indicators/ind_02", "type": "wgmb"},
+  {"code": "IND-03", "label": "Survivors receiving psychosocial support", "sector": "GBV response", "path": "indicators/ind_03", "type": "wgmb"},
+  {"code": "IND-04", "label": "Community members reached with prevention sessions", "sector": "GBV prevention", "path": "indicators/ind_04", "type": "wgmb"},
+  {"code": "IND-05", "label": "Households receiving shelter repair kits", "sector": "Shelter and NFI", "path": "indicators/ind_05", "type": "count"},
+  {"code": "IND-06", "label": "Referrals made to specialised services", "sector": "Protection", "path": "indicators/ind_06", "type": "count"}
+]
