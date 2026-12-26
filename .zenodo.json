@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "title": "CommCare Indicator Dashboard Server Template",
+  "creators": [
+    {
+      "name": "Olet, Stephen Charles",
+      "affiliation": "International Rescue Committee, Uganda",
+      "orcid": "0009-0003-1703-4522"
+    }
+  ],
+  "description": "Flask template that reads weekly indicator reports from the CommCare API on the server, totals them against targets by site and sex and age group, places them in a project calendar, flags data quality problems and serves a one-page dashboard. Includes caching, deployment files for a non-root systemd service behind nginx with a password prompt, and fictional reports for offline use.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "CommCare",
+    "dashboard",
+    "monitoring and evaluation",
+    "Flask",
+    "humanitarian data"
+  ]
+}
