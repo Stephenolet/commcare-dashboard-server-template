@@ -1,0 +1,316 @@
+{
+ "meta": {
+  "limit": 10,
+  "next": null
+ },
+ "objects": [
+  {
+   "id": "form-0021",
+   "received_on": "2026-02-17T13:35:00Z",
+   "form": {
+    "@xmlns": "http://openrosa.org/formdesigner/DEMO-WEEKLY-INDICATORS",
+    "report_date": "2026-02-16",
+    "site": "site_c",
+    "indicators": {
+     "ind_01": {
+      "w": "26",
+      "g": "49",
+      "m": "17",
+      "b": "31",
+      "total": "123"
+     },
+     "ind_02": {
+      "w": "0",
+      "g": "3",
+      "m": "1",
+      "b": "6",
+      "total": "10"
+     },
+     "ind_03": {
+      "w": "0",
+      "g": "1",
+      "m": "4",
+      "b": "2",
+      "total": "7"
+     },
+     "ind_04": {
+      "w": "43",
+      "g": "8",
+      "m": "30",
+      "b": "9",
+      "total": "90"
+     },
+     "ind_05": "8",
+     "ind_06": "11"
+    }
+   },
+   "metadata": {
+    "username": "monitor03"
+   }
+  },
+  {
+   "id": "form-0022",
+   "received_on": "2026-03-01T15:56:00Z",
+   "form": {
+    "@xmlns": "http://openrosa.org/formdesigner/DEMO-WEEKLY-INDICATORS",
+    "report_date": "2026-02-27",
+    "site": "site_a",
+    "indicators": {
+     "ind_01": {
+      "w": "31",
+      "g": "37",
+      "m": "60",
+      "b": "44",
+      "total": "172"
+     },
+     "ind_02": {
+      "w": "1",
+      "g": "3",
+      "m": "7",
+      "b": "8",
+      "total": "19"
+     },
+     "ind_03": {
+      "w": "4",
+      "g": "2",
+      "m": "4",
+      "b": "1",
+      "total": "11"
+     },
+     "ind_04": {
+      "w": "33",
+      "g": "32",
+      "m": "35",
+      "b": "16",
+      "total": "116"
+     },
+     "ind_05": "4",
+     "ind_06": "10"
+    }
+   },
+   "metadata": {
+    "username": "monitor01"
+   }
+  },
+  {
+   "id": "form-0023",
+   "received_on": "2026-02-28T11:19:00Z",
+   "form": {
+    "@xmlns": "http://openrosa.org/formdesigner/DEMO-WEEKLY-INDICATORS",
+    "report_date": "2026-02-26",
+    "site": "site_b",
+    "indicators": {
+     "ind_01": {
+      "w": "54",
+      "g": "9",
+      "m": "34",
+      "b": "33",
+      "total": "130"
+     },
+     "ind_02": {
+      "w": "4",
+      "g": "7",
+      "m": "3",
+      "b": "6",
+      "total": "20"
+     },
+     "ind_03": {
+      "w": "4",
+      "g": "0",
+      "m": "4",
+      "b": "0",
+      "total": "8"
+     },
+     "ind_04": {
+      "w": "38",
+      "g": "24",
+      "m": "1",
+      "b": "34",
+      "total": "97"
+     },
+     "ind_05": "0",
+     "ind_06": "8"
+    }
+   },
+   "metadata": {
+    "username": "monitor02"
+   }
+  },
+  {
+   "id": "form-0024",
+   "received_on": "2026-02-28T17:07:00Z",
+   "form": {
+    "@xmlns": "http://openrosa.org/formdesigner/DEMO-WEEKLY-INDICATORS",
+    "report_date": "2026-02-26",
+    "site": "site_c",
+    "indicators": {
+     "ind_01": {
+      "w": "31",
+      "g": "5",
+      "m": "44",
+      "b": "10",
+      "total": "90"
+     },
+     "ind_02": {
+      "w": "1",
+      "g": "8",
+      "m": "7",
+      "b": "6",
+      "total": "22"
+     },
+     "ind_03": {
+      "w": "3",
+      "g": "2",
+      "m": "1",
+      "b": "3",
+      "total": "9"
+     },
+     "ind_04": {
+      "w": "31",
+      "g": "8",
+      "m": "21",
+      "b": "27",
+      "total": "87"
+     },
+     "ind_05": "7",
+     "ind_06": "8"
+    }
+   },
+   "metadata": {
+    "username": "monitor03"
+   }
+  },
+  {
+   "id": "form-0025",
+   "received_on": "2026-02-15T18:00:00Z",
+   "form": {
+    "@xmlns": "http://openrosa.org/formdesigner/DEMO-WEEKLY-INDICATORS",
+    "report_date": "2026-02-11",
+    "site": "site_b",
+    "indicators": {
+     "ind_01": {
+      "w": "39",
+      "g": "1",
+      "m": "59",
+      "b": "16",
+      "total": "115"
+     },
+     "ind_02": {
+      "w": "2",
+      "g": "0",
+      "m": "0",
+      "b": "3",
+      "total": "5"
+     },
+     "ind_03": {
+      "w": "1",
+      "g": "1",
+      "m": "0",
+      "b": "2",
+      "total": "4"
+     },
+     "ind_04": {
+      "w": "20",
+      "g": "22",
+      "m": "15",
+      "b": "39",
+      "total": "96"
+     },
+     "ind_05": "7",
+     "ind_06": "1"
+    }
+   },
+   "metadata": {
+    "username": "monitor02"
+   }
+  },
+  {
+   "id": "form-0026",
+   "received_on": "2026-02-28T17:07:00Z",
+   "form": {
+    "@xmlns": "http://openrosa.org/formdesigner/DEMO-WEEKLY-INDICATORS",
+    "report_date": "2027-03-01",
+    "site": "site_c",
+    "indicators": {
+     "ind_01": {
+      "w": "54",
+      "g": "32",
+      "m": "39",
+      "b": "16",
+      "total": "141"
+     },
+     "ind_02": {
+      "w": "3",
+      "g": "8",
+      "m": "6",
+      "b": "0",
+      "total": "17"
+     },
+     "ind_03": {
+      "w": "3",
+      "g": "3",
+      "m": "4",
+      "b": "4",
+      "total": "14"
+     },
+     "ind_04": {
+      "w": "10",
+      "g": "34",
+      "m": "13",
+      "b": "40",
+      "total": "97"
+     },
+     "ind_05": "8",
+     "ind_06": "10"
+    }
+   },
+   "metadata": {
+    "username": "monitor03"
+   }
+  },
+  {
+   "id": "form-0027",
+   "received_on": "2026-01-22T11:54:00Z",
+   "form": {
+    "@xmlns": "http://openrosa.org/formdesigner/DEMO-WEEKLY-INDICATORS",
+    "report_date": "2026-01-20",
+    "site": "site_x",
+    "indicators": {
+     "ind_01": {
+      "w": "34",
+      "g": "39",
+      "m": "37",
+      "b": "54",
+      "total": "164"
+     },
+     "ind_02": {
+      "w": "2",
+      "g": "3",
+      "m": "5",
+      "b": "2",
+      "total": "12"
+     },
+     "ind_03": {
+      "w": "2",
+      "g": "4",
+      "m": "2",
+      "b": "1",
+      "total": "9"
+     },
+     "ind_04": {
+      "w": "13",
+      "g": "12",
+      "m": "6",
+      "b": "8",
+      "total": "39"
+     },
+     "ind_05": "3",
+     "ind_06": "2"
+    }
+   },
+   "metadata": {
+    "username": "monitor04"
+   }
+  }
+ ]
+}
